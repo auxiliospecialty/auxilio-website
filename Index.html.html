@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Auxilio Specialty Chemicals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ── Reset & Base ─────────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#0F6E56;
+  --teal:#1D9E75;
+  --dark:#085041;
+  --off-white:#F7F5F0;
+  --warm-gray:#E8E5DE;
+  --text:#1C1C1A;
+  --text-light:#5F5E5A;
+  --text-muted:#9A9891;
+  --font-display:'Cormorant Garamond',serif;
+  --font-body:'Montserrat',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--text);background:var(--off-white);overflow-x:hidden}
+
+/* ── Navigation ───────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:72px;
+  background:rgba(247,245,240,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(15,110,86,0.10);
+  transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:0 2px 20px rgba(8,80,65,0.08)}
+
+/* Logo in nav */
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;cursor:pointer}
+.nav-logo svg{width:38px;height:38px}
+.nav-logo-text{display:flex;flex-direction:column;line-height:1}
+.nav-logo-wordmark{font-family:var(--font-body);font-size:16px;font-weight:300;letter-spacing:4px;color:var(--dark)}
+.nav-logo-tagline{font-family:var(--font-body);font-size:7.5px;font-weight:200;letter-spacing:3px;color:var(--teal);margin-top:3px}
+
+.nav-links{display:flex;align-items:center;gap:36px}
+.nav-link{
+  font-family:var(--font-body);font-size:11px;font-weight:300;
+  letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--text-light);text-decoration:none;
+  cursor:pointer;transition:color .2s;position:relative;padding-bottom:2px;
+}
+.nav-link::after{
+  content:'';position:absolute;bottom:0;left:0;width:0;height:1px;
+  background:var(--teal);transition:width .3s;
+}
+.nav-link:hover{color:var(--dark)}
+.nav-link:hover::after,.nav-link.active::after{width:100%}
+.nav-link.active{color:var(--dark)}
+
+/* ── Page System ──────────────────────────────────── */
+.page{display:none;min-height:100vh;padding-top:72px;animation:fadeIn .5s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── Hero Section ─────────────────────────────────── */
+.hero{
+  min-height:calc(100vh - 72px);
+  display:grid;grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:80px 64px 80px 80px;
+  position:relative;z-index:2;
+}
+.hero-eyebrow{
+  font-family:var(--font-body);font-size:10px;font-weight:300;
+  letter-spacing:4px;text-transform:uppercase;color:var(--teal);
+  margin-bottom:24px;display:flex;align-items:center;gap:12px;
+}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--teal)}
+.hero-title{
+  font-family:var(--font-display);font-size:72px;font-weight:300;
+  line-height:1.05;color:var(--dark);margin-bottom:32px;
+}
+.hero-title em{font-style:italic;color:var(--green)}
+.hero-desc{
+  font-family:var(--font-body);font-size:14px;font-weight:300;
+  line-height:1.8;color:var(--text-light);max-width:420px;margin-bottom:48px;
+}
+.hero-cta-group{display:flex;gap:16px;align-items:center}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--green);color:white;
+  font-family:var(--font-body);font-size:11px;font-weight:300;letter-spacing:2.5px;text-transform:uppercase;
+  padding:16px 32px;border:none;cursor:pointer;text-decoration:none;
+  transition:background .2s,transform .2s;
+}
+.btn-primary:hover{background:var(--dark);transform:translateY(-1px)}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--green);color:var(--green);
+  font-family:var(--font-body);font-size:11px;font-weight:300;letter-spacing:2.5px;text-transform:uppercase;
+  padding:16px 32px;cursor:pointer;text-decoration:none;
+  background:transparent;transition:all .2s;
+}
+.btn-outline:hover{background:var(--green);color:white}
+
+.hero-right{
+  position:relative;background:var(--green);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.hero-right-inner{position:relative;z-index:2;padding:60px;text-align:center}
+.hero-badge-large{
+  width:200px;height:200px;margin:0 auto 40px;
+}
+.hero-right-quote{
+  font-family:var(--font-display);font-size:28px;font-weight:300;
+  color:rgba(255,255,255,0.9);line-height:1.4;margin-bottom:16px;
+}
+.hero-right-sub{
+  font-family:var(--font-body);font-size:11px;font-weight:200;
+  letter-spacing:3px;color:rgba(255,255,255,0.5);text-transform:uppercase;
+}
+/* Geometric bg shapes */
+.hero-right::before{
+  content:'';position:absolute;top:-100px;right:-100px;
+  width:400px;height:400px;border-radius:50%;
+  background:rgba(29,158,117,0.20);
+}
+.hero-right::after{
+  content:'';position:absolute;bottom:-80px;left:-60px;
+  width:300px;height:300px;border-radius:50%;
+  background:rgba(8,80,65,0.30);
+}
+
+/* ── Stats Bar ────────────────────────────────────── */
+.stats-bar{
+  background:var(--dark);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  padding:0 80px;
+}
+.stat{
+  padding:40px 24px;text-align:center;
+  border-right:1px solid rgba(255,255,255,0.08);
+}
+.stat:last-child{border-right:none}
+.stat-num{
+  font-family:var(--font-display);font-size:42px;font-weight:300;
+  color:white;line-height:1;margin-bottom:8px;
+}
+.stat-num span{color:var(--teal);font-size:28px}
+.stat-label{
+  font-family:var(--font-body);font-size:10px;font-weight:200;
+  letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.45);
+}
+
+/* ── Section Layout ───────────────────────────────── */
+.section{padding:96px 80px}
+.section-sm{padding:64px 80px}
+.section-dark{background:var(--dark);color:white}
+.section-warm{background:var(--warm-gray)}
+.section-green{background:var(--green)}
+
+.section-eyebrow{
+  font-family:var(--font-body);font-size:10px;font-weight:300;
+  letter-spacing:4px;text-transform:uppercase;color:var(--teal);
+  margin-bottom:16px;display:flex;align-items:center;gap:12px;
+}
+.section-eyebrow.light{color:rgba(255,255,255,0.5)}
+.section-eyebrow::before{content:'';width:24px;height:1px;background:currentColor}
+.section-title{
+  font-family:var(--font-display);font-size:52px;font-weight:300;
+  line-height:1.1;color:var(--dark);margin-bottom:24px;
+}
+.section-title.light{color:white}
+.section-desc{
+  font-family:var(--font-body);font-size:14px;font-weight:300;
+  line-height:1.8;color:var(--text-light);max-width:560px;
+}
+.section-desc.light{color:rgba(255,255,255,0.65)}
+
+/* ── What We Do — cards ───────────────────────────── */
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:64px}
+.intro-card{
+  background:white;padding:48px;position:relative;overflow:hidden;
+  transition:transform .3s;
+}
+.intro-card:hover{transform:translateY(-4px)}
+.intro-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--warm-gray);
+  transition:background .3s;
+}
+.intro-card:hover::before{background:var(--teal)}
+.intro-card-num{
+  font-family:var(--font-display);font-size:64px;font-weight:300;
+  color:var(--warm-gray);line-height:1;margin-bottom:16px;
+}
+.intro-card-title{
+  font-family:var(--font-display);font-size:24px;font-weight:400;
+  color:var(--dark);margin-bottom:12px;
+}
+.intro-card-desc{
+  font-family:var(--font-body);font-size:13px;font-weight:300;
+  line-height:1.7;color:var(--text-light);
+}
+
+/* ── About Page ───────────────────────────────────── */
+.about-hero{
+  background:var(--dark);
+  padding:120px 80px 80px;
+  position:relative;overflow:hidden;
+}
+.about-hero::after{
+  content:'';position:absolute;right:-200px;top:-200px;
+  width:600px;height:600px;border-radius:50%;
+  background:rgba(29,158,117,0.08);
+}
+.about-hero-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;
+  align-items:center;position:relative;z-index:2;
+}
+.about-title{
+  font-family:var(--font-display);font-size:64px;font-weight:300;
+  color:white;line-height:1.05;margin-bottom:24px;
+}
+.about-title em{font-style:italic;color:var(--teal)}
+.about-intro{
+  font-family:var(--font-body);font-size:14px;font-weight:300;
+  line-height:1.9;color:rgba(255,255,255,0.65);
+}
+.about-right-card{
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+  padding:48px;border-radius:2px;
+}
+.about-right-card p{
+  font-family:var(--font-display);font-size:22px;font-weight:300;
+  font-style:italic;color:rgba(255,255,255,0.85);line-height:1.6;
+  margin-bottom:24px;
+}
+.about-right-card cite{
+  font-family:var(--font-body);font-size:11px;font-weight:200;
+  letter-spacing:2px;color:var(--teal);text-transform:uppercase;
+}
+
+/* Values */
+.values-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:64px;
+}
+.value-card{
+  background:white;padding:40px;
+  border-bottom:3px solid transparent;
+  transition:border-color .3s;
+}
+.value-card:hover{border-bottom-color:var(--teal)}
+.value-icon{
+  width:40px;height:40px;background:var(--off-white);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;
+}
+.value-title{
+  font-family:var(--font-display);font-size:20px;font-weight:400;
+  color:var(--dark);margin-bottom:10px;
+}
+.value-desc{
+  font-family:var(--font-body);font-size:12.5px;font-weight:300;
+  line-height:1.7;color:var(--text-light);
+}
+
+/* Certifications */
+.cert-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:64px;
+}
+.cert-card{
+  background:white;padding:40px 32px;text-align:center;
+  position:relative;overflow:hidden;transition:transform .3s;
+}
+.cert-card:hover{transform:translateY(-4px)}
+.cert-badge{
+  width:72px;height:72px;margin:0 auto 20px;
+  background:var(--off-white);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.cert-name{
+  font-family:var(--font-display);font-size:20px;font-weight:500;
+  color:var(--dark);margin-bottom:8px;
+}
+.cert-full{
+  font-family:var(--font-body);font-size:11px;font-weight:300;
+  letter-spacing:1px;color:var(--text-muted);line-height:1.5;
+}
+.cert-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--green),var(--teal));
+  transform:scaleX(0);transition:transform .3s;transform-origin:left;
+}
+.cert-card:hover::after{transform:scaleX(1)}
+
+/* ── Coming Soon ──────────────────────────────────── */
+.coming-soon-wrap{
+  min-height:calc(100vh - 72px);
+  display:flex;align-items:center;justify-content:center;
+  background:var(--dark);position:relative;overflow:hidden;
+}
+.coming-soon-wrap::before{
+  content:'';position:absolute;width:600px;height:600px;border-radius:50%;
+  background:rgba(29,158,117,0.06);top:-200px;right:-200px;
+}
+.coming-soon-wrap::after{
+  content:'';position:absolute;width:400px;height:400px;border-radius:50%;
+  background:rgba(8,80,65,0.4);bottom:-150px;left:-100px;
+}
+.coming-soon-inner{text-align:center;position:relative;z-index:2;padding:60px}
+.coming-soon-badge{
+  display:inline-block;
+  border:1px solid rgba(29,158,117,0.4);
+  color:var(--teal);
+  font-family:var(--font-body);font-size:10px;font-weight:300;
+  letter-spacing:4px;text-transform:uppercase;
+  padding:10px 24px;margin-bottom:48px;
+}
+.coming-soon-title{
+  font-family:var(--font-display);font-size:80px;font-weight:300;
+  color:white;line-height:1;margin-bottom:24px;
+}
+.coming-soon-title em{font-style:italic;color:var(--teal)}
+.coming-soon-desc{
+  font-family:var(--font-body);font-size:14px;font-weight:300;
+  line-height:1.8;color:rgba(255,255,255,0.5);max-width:480px;margin:0 auto 48px;
+}
+.coming-soon-dots{display:flex;gap:8px;justify-content:center;margin-top:48px}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.15);animation:pulse 1.5s ease-in-out infinite}
+.dot:nth-child(2){animation-delay:.3s}
+.dot:nth-child(3){animation-delay:.6s}
+@keyframes pulse{0%,100%{background:rgba(255,255,255,0.15)}50%{background:var(--teal)}}
+
+/* ── Contact ──────────────────────────────────────── */
+.contact-hero{
+  background:var(--green);padding:100px 80px 80px;
+  position:relative;overflow:hidden;
+}
+.contact-hero::after{
+  content:'';position:absolute;right:-100px;bottom:-100px;
+  width:400px;height:400px;border-radius:50%;
+  background:rgba(8,80,65,0.3);
+}
+.contact-title{
+  font-family:var(--font-display);font-size:64px;font-weight:300;
+  color:white;line-height:1.05;margin-bottom:16px;
+}
+.contact-sub{
+  font-family:var(--font-body);font-size:14px;font-weight:300;
+  color:rgba(255,255,255,0.65);max-width:480px;line-height:1.8;
+}
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:2px;
+}
+.contact-info{background:var(--dark);padding:64px 80px;max-width:640px;margin:0 auto}
+.contact-form-wrap{background:white;padding:64px 72px}
+
+.contact-info-title{
+  font-family:var(--font-display);font-size:28px;font-weight:300;
+  color:white;margin-bottom:40px;
+}
+.contact-item{
+  display:flex;gap:20px;margin-bottom:36px;
+  padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.contact-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.contact-icon{
+  width:40px;height:40px;flex-shrink:0;
+  background:rgba(29,158,117,0.12);
+  display:flex;align-items:center;justify-content:center;
+}
+.contact-item-label{
+  font-family:var(--font-body);font-size:10px;font-weight:300;
+  letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);
+  margin-bottom:6px;
+}
+.contact-item-value{
+  font-family:var(--font-body);font-size:14px;font-weight:300;
+  color:rgba(255,255,255,0.8);line-height:1.5;
+}
+.contact-item-value a{color:rgba(255,255,255,0.8);text-decoration:none}
+.contact-item-value a:hover{color:var(--teal)}
+
+.form-title{
+  font-family:var(--font-display);font-size:28px;font-weight:400;
+  color:var(--dark);margin-bottom:8px;
+}
+.form-sub{
+  font-family:var(--font-body);font-size:12px;font-weight:300;
+  color:var(--text-muted);margin-bottom:36px;
+}
+.form-notice{
+  background:var(--off-white);border-left:3px solid var(--teal);
+  padding:16px 20px;margin-bottom:28px;
+}
+.form-notice p{
+  font-family:var(--font-body);font-size:12px;font-weight:300;
+  color:var(--text-light);line-height:1.5;
+}
+.form-group{margin-bottom:20px}
+.form-label{
+  display:block;font-family:var(--font-body);font-size:10px;font-weight:300;
+  letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);
+  margin-bottom:8px;
+}
+.form-input,.form-textarea,.form-select{
+  width:100%;background:var(--off-white);
+  border:1px solid var(--warm-gray);
+  font-family:var(--font-body);font-size:13px;font-weight:300;
+  color:var(--text);padding:14px 16px;outline:none;
+  transition:border-color .2s;appearance:none;
+}
+.form-input:focus,.form-textarea:focus,.form-select:focus{
+  border-color:var(--teal);background:white;
+}
+.form-textarea{resize:vertical;min-height:120px;line-height:1.6}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-submit{
+  width:100%;background:var(--green);color:white;
+  font-family:var(--font-body);font-size:11px;font-weight:300;
+  letter-spacing:3px;text-transform:uppercase;
+  padding:18px;border:none;cursor:pointer;
+  transition:background .2s;margin-top:8px;
+}
+.form-submit:hover{background:var(--dark)}
+
+/* ── Footer ───────────────────────────────────────── */
+footer{
+  background:#060F0D;padding:48px 80px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid rgba(255,255,255,0.04);
+}
+.footer-logo{display:flex;align-items:center;gap:12px}
+.footer-logo svg{width:32px;height:32px}
+.footer-wordmark{
+  font-family:var(--font-body);font-size:13px;font-weight:300;
+  letter-spacing:4px;color:rgba(255,255,255,0.5);
+}
+.footer-right{text-align:right}
+.footer-copy{
+  font-family:var(--font-body);font-size:11px;font-weight:200;
+  letter-spacing:1px;color:rgba(255,255,255,0.2);margin-bottom:4px;
+}
+.footer-cin{
+  font-family:var(--font-body);font-size:10px;font-weight:200;
+  color:rgba(255,255,255,0.15);letter-spacing:0.5px;
+}
+
+/* ── Divider line ─────────────────────────────────── */
+.rule{width:64px;height:1px;background:var(--teal);margin:32px 0}
+.rule.centre{margin:32px auto}
+
+/* ── Responsive tweaks ────────────────────────────── */
+@media(max-width:900px){
+  nav{padding:0 24px}
+  .nav-links{gap:20px}
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left{padding:60px 24px}
+  .hero-title{font-size:48px}
+  .stats-bar{grid-template-columns:1fr 1fr;padding:0 24px}
+  .section,.section-sm{padding:64px 24px}
+  .intro-grid,.values-grid,.cert-grid{grid-template-columns:1fr}
+  .about-hero{padding:100px 24px 60px}
+  .about-hero-grid{grid-template-columns:1fr;gap:40px}
+  .about-title{font-size:44px}
+  .contact-grid{grid-template-columns:1fr}
+  .contact-info{padding:48px 24px}
+  .contact-hero{padding:100px 24px 60px}
+  .contact-title{font-size:44px}
+  .form-row{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:20px;padding:40px 24px;text-align:center}
+  .footer-right{text-align:center}
+  .coming-soon-title{font-size:52px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- NAVIGATION                                      -->
+<!-- ═══════════════════════════════════════════════ -->
+<nav id="mainNav">
+  <div class="nav-logo" onclick="showPage('home')">
+    <!-- Inline SVG logo — pill badge A mark -->
+    <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="38" height="38" rx="9" fill="#0F6E56"/>
+      <path d="M19 6 L31 32 L27 32 L19 13 L11 32 L7 32 Z" fill="white"/>
+      <rect x="10" y="22" width="18" height="4" fill="#0F6E56"/>
+    </svg>
+    <div class="nav-logo-text">
+      <span class="nav-logo-wordmark">AUXILIO</span>
+      <span class="nav-logo-tagline">SPECIALTY CHEMICALS</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <span class="nav-link active" onclick="showPage('home')" id="nav-home">Home</span>
+    <span class="nav-link" onclick="showPage('about')" id="nav-about">About Us</span>
+    <span class="nav-link" onclick="showPage('partnership')" id="nav-partnership">Partnership</span>
+    <span class="nav-link" onclick="showPage('contact')" id="nav-contact">Contact Us</span>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- PAGE: HOME                                      -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Sustainable Chemistry</div>
+      <h1 class="hero-title">
+        Where Indian<br/>
+        Chemistry Meets<br/>
+        <em>Global Standards</em>
+      </h1>
+      <p class="hero-desc">
+        Auxilio Specialty Chemicals connects India's finest sustainable textile auxiliaries with global textile processors — backed by full REACH, ZDHC, and GOTS compliance.
+      </p>
+      <div class="hero-cta-group">
+        <span class="btn-primary" onclick="showPage('about')">Discover Auxilio</span>
+        <span class="btn-outline" onclick="showPage('contact')">Get in Touch</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-right-inner">
+        <!-- Large badge -->
+        <svg class="hero-badge-large" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="200" height="200" rx="50" fill="rgba(255,255,255,0.08)"/>
+          <path d="M100 32 L160 168 L138 168 L100 72 L62 168 L40 168 Z" fill="white"/>
+          <rect x="56" y="118" width="88" height="16" fill="#0F6E56"/>
+        </svg>
+        <p class="hero-right-quote">Chemistry with conscience,<br/>delivered with precision.</p>
+        <p class="hero-right-sub">India · Europe · Sustainable</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-num">ZDHC<span> 3.1</span></div>
+      <div class="stat-label">Compliance Level</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">GOTS<span> 7.0</span></div>
+      <div class="stat-label">Certified Products</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">EU<span> REACH</span></div>
+      <div class="stat-label">Registered</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">ECO<span>✓</span></div>
+      <div class="stat-label">PASSPORT Certified</div>
+    </div>
+  </div>
+
+  <!-- Introduction -->
+  <section class="section">
+    <div class="section-eyebrow">Who We Are</div>
+    <h2 class="section-title">Built for the future<br/>of sustainable textiles</h2>
+    <p class="section-desc">
+      Auxilio Specialty Chemicals is an India-based specialty chemical distributor, bridging the gap between world-class Indian chemical manufacturing and the stringent sustainability requirements of global textile processors.
+    </p>
+    <div class="rule"></div>
+    <p class="section-desc">
+      We deliver REACH-compliant, ZDHC-verified textile auxiliaries that meet the exacting standards of today's conscious fashion supply chain — from fibre pretreatment through to finishing.
+    </p>
+
+    <!-- Cards -->
+    <div class="intro-grid">
+      <div class="intro-card">
+        <div class="intro-card-num">01</div>
+        <div class="intro-card-title">Sustainable Chemistry</div>
+        <div class="intro-card-desc">Every product in our portfolio carries full ZDHC MRSL 3.1 compliance, GOTS 7.0 approval, and ECO PASSPORT certification — meeting the highest EU green textile standards.</div>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-num">02</div>
+        <div class="intro-card-title">REACH Compliance</div>
+        <div class="intro-card-desc">We manage the complete EU REACH regulatory process — including Only Representative appointment, LoA procurement, and ongoing dossier maintenance — so your mill receives fully compliant products.</div>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-num">03</div>
+        <div class="intro-card-title">Technical Support</div>
+        <div class="intro-card-desc">Our team provides comprehensive technical documentation, multilingual Safety Data Sheets, and application support tailored to your specific dyehouse and finishing processes.</div>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-num">04</div>
+        <div class="intro-card-title">Reliable Supply</div>
+        <div class="intro-card-desc">Backed by high-capacity manufacturing partners in India, we offer consistent supply, DAP delivery to your facility, and biannual framework supply agreements for long-term planning certainty.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="32" height="32" rx="8" fill="#0F6E56"/>
+        <path d="M16 5 L26 27 L23 27 L16 11 L9 27 L6 27 Z" fill="white"/>
+        <rect x="8" y="18" width="16" height="3.5" fill="#0F6E56"/>
+      </svg>
+      <span class="footer-wordmark">AUXILIO</span>
+    </div>
+    <div class="footer-right">
+      <div class="footer-copy">© 2026 Auxilio Specialty Chemicals Private Limited</div>
+      <div class="footer-cin">Registered Office: Vellore, Tamil Nadu, India</div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- PAGE: ABOUT US                                  -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="page" id="page-about">
+
+  <!-- Hero -->
+  <section class="about-hero">
+    <div class="about-hero-grid">
+      <div>
+        <div class="section-eyebrow light">About Auxilio</div>
+        <h1 class="about-title">Chemistry.<br/><em>Conscience.</em><br/>Connection.</h1>
+        <p class="about-intro">
+          Founded in Tamil Nadu, India, Auxilio Specialty Chemicals was built on a single conviction — that the finest sustainable chemistry from India deserves a place in the world's most discerning textile mills. We exist to make that connection possible, responsibly and reliably.
+        </p>
+      </div>
+      <div class="about-right-card">
+        <p>"Auxilio exists at the intersection of Indian manufacturing excellence and global sustainability standards — creating value for mills, manufacturers, and the planet alike."</p>
+        <cite>— Auxilio Specialty Chemicals</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who We Are -->
+  <section class="section">
+    <div class="section-eyebrow">Who We Are</div>
+    <h2 class="section-title">A new kind of<br/>chemical partner</h2>
+    <p class="section-desc">
+      Auxilio Specialty Chemicals Private Limited is a DPIIT-recognised, MSME-registered specialty chemical company based in Tamil Nadu. We source from India's most technically advanced and sustainability-certified chemical manufacturers and deliver directly to textile processors worldwide.
+    </p>
+    <div class="rule"></div>
+    <p class="section-desc">
+      Our founding directors bring deep expertise in international trade, EU regulatory compliance, and sustainable textile chemistry — combining business acumen with the technical knowledge to navigate REACH, ZDHC, and GOTS frameworks on behalf of our partners.
+    </p>
+  </section>
+
+  <!-- What We Do -->
+  <section class="section section-warm">
+    <div class="section-eyebrow">What We Do</div>
+    <h2 class="section-title">End-to-end sustainable<br/>chemical distribution</h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 2L18 6V14L10 18L2 14V6L10 2Z" stroke="#0F6E56" stroke-width="1.5" fill="none"/>
+            <circle cx="10" cy="10" r="3" fill="#1D9E75"/>
+          </svg>
+        </div>
+        <div class="value-title">Product Sourcing</div>
+        <div class="value-desc">We curate a portfolio of ZDHC 3.1, GOTS 7.0, and ECO PASSPORT certified textile auxiliaries — softeners, wetting agents, levelling agents, soaping agents, and bio-based pretreatments — from India's leading sustainable chemistry manufacturers.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="2" y="4" width="16" height="12" rx="2" stroke="#0F6E56" stroke-width="1.5" fill="none"/>
+            <path d="M6 8H14M6 12H10" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="value-title">Regulatory Compliance</div>
+        <div class="value-desc">We manage the complete EU REACH compliance chain — Only Representative appointment, Letter of Access procurement, ECHA registration, and multilingual SDS preparation — ensuring your imports are fully compliant from day one.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M3 10C3 10 5 4 10 4C15 4 17 10 17 10C17 10 15 16 10 16C5 16 3 10 3 10Z" stroke="#0F6E56" stroke-width="1.5" fill="none"/>
+            <circle cx="10" cy="10" r="2.5" fill="#1D9E75"/>
+          </svg>
+        </div>
+        <div class="value-title">Technical Advisory</div>
+        <div class="value-desc">Our technical team supports your dyehouse with application guidance, troubleshooting, and product selection tailored to your specific fibre types, machinery, and sustainability certification requirements.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M4 14L8 10L11 13L16 7" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <rect x="2" y="2" width="16" height="16" rx="2" stroke="#1D9E75" stroke-width="1" fill="none"/>
+          </svg>
+        </div>
+        <div class="value-title">Logistics & Delivery</div>
+        <div class="value-desc">We coordinate LCL and FCL shipments from India to your destination port under DAP Incoterms, handling all export documentation, insurance, and customs clearance on your behalf.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 2V10L14 14" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <circle cx="10" cy="10" r="8" stroke="#1D9E75" stroke-width="1" fill="none"/>
+          </svg>
+        </div>
+        <div class="value-title">Supply Planning</div>
+        <div class="value-desc">We offer biannual framework supply agreements providing price certainty, scheduled shipments, and advance production planning — giving your procurement team the stability to plan seasonal collections confidently.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M6 10L9 13L14 7" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path d="M10 2C5.6 2 2 5.6 2 10C2 14.4 5.6 18 10 18C14.4 18 18 14.4 18 10" stroke="#1D9E75" stroke-width="1" stroke-linecap="round" fill="none"/>
+            <path d="M13 2L18 2L18 7" stroke="#1D9E75" stroke-width="1" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="value-title">Sustainability Reporting</div>
+        <div class="value-desc">We provide full ZDHC conformance documentation, GOTS positive list verification, and REACH registration certificates — all the documentation your compliance and CSR teams need for supplier audits and brand reporting.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section class="section">
+    <div class="section-eyebrow">Certifications</div>
+    <h2 class="section-title">Every product.<br/>Every standard.</h2>
+    <p class="section-desc">Our entire product portfolio is sourced exclusively from manufacturers holding the certifications that matter most to Europe's premium textile mills and fashion brands.</p>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-badge">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="14" stroke="#0F6E56" stroke-width="1.5" fill="none"/>
+            <path d="M11 18L16 23L25 13" stroke="#1D9E75" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="cert-name">ZDHC 3.1</div>
+        <div class="cert-full">Zero Discharge of Hazardous Chemicals — MRSL Level 3.1 Conformance</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <rect x="4" y="4" width="28" height="28" rx="4" stroke="#0F6E56" stroke-width="1.5" fill="none"/>
+            <path d="M11 18L16 23L25 13" stroke="#1D9E75" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="cert-name">GOTS 7.0</div>
+        <div class="cert-full">Global Organic Textile Standard — Version 7.0 Approved</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <path d="M18 4L32 12V24L18 32L4 24V12L18 4Z" stroke="#0F6E56" stroke-width="1.5" fill="none"/>
+            <path d="M11 18L16 23L25 13" stroke="#1D9E75" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="cert-name">ECO PASSPORT</div>
+        <div class="cert-full">OEKO-TEX ECO PASSPORT — Certified for Sustainable Production</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <path d="M18 4C10.3 4 4 10.3 4 18C4 25.7 10.3 32 18 32C25.7 32 32 25.7 32 18" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path d="M22 4H32V14" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path d="M32 4L18 18" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="cert-name">EU REACH</div>
+        <div class="cert-full">European Chemicals Regulation — Full Registration Compliance</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">
+      <svg viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="8" fill="#0F6E56"/>
+        <path d="M16 5 L26 27 L23 27 L16 11 L9 27 L6 27 Z" fill="white"/>
+        <rect x="8" y="18" width="16" height="3.5" fill="#0F6E56"/>
+      </svg>
+      <span class="footer-wordmark">AUXILIO</span>
+    </div>
+    <div class="footer-right">
+      <div class="footer-copy">© 2026 Auxilio Specialty Chemicals Private Limited</div>
+      <div class="footer-cin">Registered Office: Vellore, Tamil Nadu, India</div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- PAGE: PARTNERSHIP                               -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="page" id="page-partnership">
+  <div class="coming-soon-wrap">
+    <div class="coming-soon-inner">
+      <div class="coming-soon-badge">Partnership Programme</div>
+      <h1 class="coming-soon-title">Something<br/><em>exciting</em><br/>is coming.</h1>
+      <p class="coming-soon-desc">We are building a partnership programme for Indian chemical manufacturers, European distributors, and textile industry consultants. Details will be shared soon.</p>
+      <div class="coming-soon-dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- PAGE: CONTACT US                               -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+
+  <section class="contact-hero">
+    <div class="section-eyebrow light" style="margin-bottom:20px">Contact Us</div>
+    <h1 class="contact-title">Let's start a<br/>conversation.</h1>
+    <p class="contact-sub">Whether you are a textile mill exploring sustainable chemical alternatives, a manufacturer seeking EU market access, or a logistics partner — we would love to hear from you.</p>
+  </section>
+
+  <div class="contact-grid">
+    <!-- Info -->
+    <div class="contact-info">
+      <div class="contact-info-title">Get in touch</div>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M3 4C3 3.4 3.4 3 4 3H14C14.6 3 15 3.4 15 4V12C15 12.6 14.6 13 14 13H4C3.4 13 3 12.6 3 12V4Z" stroke="#1D9E75" stroke-width="1.2" fill="none"/>
+            <path d="M3 4L9 9L15 4" stroke="#1D9E75" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value"><a href="mailto:contact@auxiliospecialty.com">contact@auxiliospecialty.com</a></div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M3 5C3 4.4 3.4 4 4 4H7L8.5 7.5L7 9C7.8 10.6 9.4 12.2 11 13L12.5 11.5L16 13V16C16 16.6 15.6 17 15 17C8.4 17 2 10.6 2 4C2 3.4 2.4 3 3 3V5Z" stroke="#1D9E75" stroke-width="1.2" fill="none"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Phone</div>
+          <div class="contact-item-value">To be updated</div>
+        </div>
+      </div>
+
+      
+          </div>
+
+    <!-- Form -->
+      </div>
+
+  <footer>
+    <div class="footer-logo">
+      <svg viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="8" fill="#0F6E56"/>
+        <path d="M16 5 L26 27 L23 27 L16 11 L9 27 L6 27 Z" fill="white"/>
+        <rect x="8" y="18" width="16" height="3.5" fill="#0F6E56"/>
+      </svg>
+      <span class="footer-wordmark">AUXILIO</span>
+    </div>
+    <div class="footer-right">
+      <div class="footer-copy">© 2026 Auxilio Specialty Chemicals Private Limited</div>
+      <div class="footer-cin">Registered Office: Vellore, Tamil Nadu, India</div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SCRIPTS                                         -->
+<!-- ═══════════════════════════════════════════════ -->
+<script>
+function showPage(pageId) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // Remove active from all nav links
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  // Show selected page
+  document.getElementById('page-' + pageId).classList.add('active');
+  // Activate nav link
+  const navLink = document.getElementById('nav-' + pageId);
+  if (navLink) navLink.classList.add('active');
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  if (window.scrollY > 20) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// Form submit handler
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.textContent = 'Message Sent ✓';
+  btn.style.background = '#1D9E75';
+  setTimeout(() => {
+    btn.textContent = 'Send Enquiry';
+    btn.style.background = '';
+    e.target.reset();
+  }, 3000);
+}
+</script>
+</body>
+</html>
+ECHO_EOF
+echo "Done"
